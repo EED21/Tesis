@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Reporte de Sobrecarga</title>
+    <style>
+      @page {
+        size: letter landscape;
+        margin: 1cm;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f9f9f9;
+      }
+      h1 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .divider {
+        height: 1px;
+        background-color: #ccc;
+        margin: 10px 0;
+      }
+      .table {
+        border: 0.5px solid #ababab;
+        text-align: center;
+        width: 100%;
+        margin-bottom: 5px;
+        table-layout: auto; /* Permite ajuste de columnas */
+      }
+      .table th,
+      .table td {
+        border: 1px solid #ababab;
+        padding: 5px;
+        vertical-align: top;
+        white-space: normal; /* Permite que el texto se ajuste */
+        font-size: 12px; /* Tamaño de letra de 12px */
+      }
+      .table th {
+        background-color: #e8e8e8;
+      }
+      .table-striped tbody tr:nth-of-type(odd) {
+        background-color: #f2f2f2;
+      }
+      .hta-header {
+        width: 50px; /* Ajusta el tamaño según sea necesario */
+      }
+      .nombre-columna {
+        width: 250px; /* Ancho fijo para la columna de nombres */
+      }
+      .categoria-columna {
+        width: 100px; /* Ancho fijo para la columna de categoría docente */
+      }
+      /* Ajusta el ancho de las columnas de HTA */
+      .hta-col {
+        width: 30px; /* Ancho fijo reducido para las columnas de HTA */
+      }
+      .exp-col {
+        width: 50px; /* Ancho reducido para la columna de No. Exp */
+      }
+      .footer {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 12px;
+        padding: 10px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Reporte de pago por sobrecarga del trabajo docente</h1>
+    <p>
+      <strong>Departamento o Centro de Estudio:</strong> {{ area.nombre_area }}
+    </p>
+    <p>
+      <strong>Mes y Año:</strong> {{ month }}/{{ year }}
+    </p>
+    <div class="divider"></div>
+    <div class="container-fluid">
+      <table class="table table-bordered table-striped">
+        <thead>
+          <tr>
+            <th rowspan="2">No. Exp</th>
+            <th class="nombre-columna" rowspan="2">Nombre y apellidos</th>
+            <th class="categoria-columna" rowspan="2">Categoría docente</th>
+            <th class="hta-header" colspan="14">Horas/mes Trabajadas por Actividades (HTA)</th>
+            <th rowspan="2">Total de horas trabajadas</th>
+            <th rowspan="2">Horas de sobrecarga (HSP)</th>
+          </tr>
+          <tr>
+            <th class="hta-col">1</th>
+            <th class="hta-col">2</th>
+            <th class="hta-col">3</th>
+            <th class="hta-col">4</th>
+            <th class="hta-col">5</th>
+            <th class="hta-col">6</th>
+            <th class="hta-col">7</th>
+            <th class="hta-col">8</th>
+            <th class="hta-col">9</th>
+            <th class="hta-col">10</th>
+            <th class="hta-col">11</th>
+            <th class="hta-col">12</th>
+            <th class="hta-col">13</th>
+            <th class="hta-col">14</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for sobrecarga in empleados_sobrecarga %}
+            <tr>
+              <td>{{ sobrecarga.empleado.id_expediente }}</td>
+              <td>{{ sobrecarga.empleado.nombre_completo }}</td>
+              <td>{{ sobrecarga.empleado.categoria_docente }}</td>
+              {% for actividad in sobrecarga.actividades %}
+                <td>{{ actividad }}</td>
+              {% endfor %}
+              <td>{{ sobrecarga.total_horas_trabajadas }}</td>
+              <td>{{ sobrecarga.horas_sobrecarga }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </body>
+  <div class="footer">
+    Hola
+  </div>
+</html>

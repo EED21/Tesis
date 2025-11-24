@@ -1,0 +1,49 @@
+{% extends 'base/list.html' %}
+{% load static %}
+{% block head_list %}
+  <script src="{% static 'js/employed.js' %}"></script>
+{% endblock %}
+
+{% block title_list %}
+  {{ title }}
+{% endblock %}
+
+{% block buttons_list %}
+  {% comment %} <a href="{% url 'import_employed' %}" class="btn btn-primary btn-flat mr-3"><i class="fas fa-upload"></i> Importar Empleados</a> {% endcomment %}
+{% endblock %}
+
+{% block columns %}
+  <tr>
+    <th scope="col" style="width: 60%;">Unidades Organizativas</th>
+    <th scope="col" style="width: 40%;">Opciones</th>
+  </tr>
+{% endblock %}
+
+{% block rows %}
+  {% for area in areas %}
+    <tr>
+      <td>{{ area.nombre_area }}</td>
+
+      <td>
+        <a href="{% url 'addEmployedArea' area_id=area.id %}" class="btn btn-success btn-sm" data-toggle="tooltip" title="Adicionar empleados al área"><i class="fas fa-user-plus"></i></a>
+        <a href="{% url 'list_sobrecarga' area_id=area.id %}" class="btn btn-primary btn-sm" data-toggle="tooltip" title="Listado de sobrecarga del área"><i class="fas fa-tasks"></i></a>
+      </td>
+    </tr>
+  {% endfor %}
+{% endblock %}
+
+
+
+{% block javascript %}
+
+{% endblock %}
+
+{% if messages %}
+  <div class="alert alert-info">
+    <ul>
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}

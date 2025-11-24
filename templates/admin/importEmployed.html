@@ -1,0 +1,28 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+    <div class="container">
+        <h1 class="mt-4">Importar Empleados desde Excel</h1>
+        <form id="importForm" method="POST" enctype="multipart/form-data" class="mb-4" onsubmit="showSpinner()">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id_excel_file">Seleccionar archivo Excel:</label>
+                <input type="file" id="id_excel_file" name="excel_file" accept=".xlsx" required class="form-control">
+            </div>
+            <div>
+                <button type="submit" class="btn btn-primary">Importar</button>
+            </div>
+        </form>
+
+        {% if messages %}
+            <div class="alert alert-info">
+                <ul>
+                    {% for message in messages %}
+                        <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        
+{% endblock %}

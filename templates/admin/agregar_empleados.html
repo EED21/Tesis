@@ -1,0 +1,93 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<h2>Agregar empleado a {{ area.nombre_area }}</h2>
+
+<div class="container-fluid mt-2">
+    <div class="row">
+        <div class="col-12">
+            <form method="post" class="mb-6">
+                {% csrf_token %}
+                <div class="form-group row align-items-center">
+                    <label for="empleado" class="col-md-1 col-form-label">Seleccionar empleado:</label>
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            {{ form.empleado }}
+                            <button type="submit" class="btn btn-primary" style="margin-left: 10px;">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <h3 class="mt-4">Empleados actuales en el área</h3>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped" style="font-size: 14px;">
+                    <thead>
+                        <tr>
+                            <th style="width: 10%;">ID Expediente</th>
+                            <th style="width: 50%;">Nombre y apellidos</th>
+                            <th style="width: 40%;">Categoría Docente</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for empleado in empleados %}
+                        <tr>
+                            <td>{{ empleado.id_expediente }}</td>
+                            <td>{{ empleado.nombre }}</td>
+                            <td>{{ empleado.categoria_docente }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="text-center">No hay empleados en esta área.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <p class="mb-0">Total de empleados: {{ empleados.paginator.count }}</p>
+                <div class="pagination">
+                    <ul class="pagination">
+                        {% if empleados.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page=1" aria-label="First">&laquo;</a>
+                        </li>
+                        {% endif %}
+                        {% for num in empleados.paginator.page_range %}
+                        {% if num == empleados.number %}
+                        <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
+                        {% else %}
+                        <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                        {% endif %}
+                        {% endfor %}
+                        {% if empleados.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ empleados.paginator.num_pages }}" aria-label="Last">&raquo;</a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+<script>
+    $(document).ready(function() {
+        $('#id_empleado').select2({
+            theme: 'bootstrap4',  // Use Bootstrap 4 styling
+            placeholder: "Seleccionar empleado",
+            allowClear: true
+        });
+    });
+</script>
+{% endblock %}
+{% endblock %}

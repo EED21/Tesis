@@ -1,0 +1,90 @@
+{% extends 'base/form.html' %}
+{% load static %}
+
+{% block head_form %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const updateTotals = () => {
+        const totalHorasElements = document.querySelectorAll('[name^="empleado_"]')
+        const horasSobrecargaElements = document.querySelectorAll('[name^="actividades_"]')
+    
+        totalHorasElements.forEach((totalElement) => {
+          let totalHoras = 0
+          const empleadoId = totalElement.name.split('_')[1]
+    
+          horasSobrecargaElements.forEach((field) => {
+            if (field.name.startsWith(`actividades_${empleadoId}`)) {
+              totalHoras += parseInt(field.value) || 0
+            }
+          })
+    
+          totalElement.value = totalHoras // Update total worked hours
+          const horasSobrecarga = Math.max(totalHoras - 114, 0) // Overload hours calculation
+          const horasSobrecargaLimitadas = Math.min(horasSobrecarga, 190.6) // Limit to 190.6
+    
+          document.getElementById(`horas_sobrecarga_${empleadoId}`).textContent = horasSobrecargaLimitadas.toFixed(2)
+        })
+      }
+    
+      const actividadFields = document.querySelectorAll('[name^="actividades_"]')
+      actividadFields.forEach((field) => {
+        field.addEventListener('input', updateTotals)
+      })
+    })
+  </script>
+{% endblock %}
+
+{% block title_form %}
+    {{title}} {{ area.nombre_area }}
+{% endblock %}
+{% block btn_form_sobre %}
+  <button type="submit" class="btn btn-primary mr-2">Guardar Sobrecargas</button>
+  <a href="{% url 'list_sobrecarga' area.id %}" class="btn btn-danger">Cancelar</a>
+  {% endblock %}
+
+{% block columns %}
+  <tr></tr>
+  <tr>
+    <th scope="col" style="width: 5%;">No</th>
+    <th scope="col" style="width: 20%;">Nombre y Apellidos</th>
+    <th scope="col" style="width: 10%;">Categoría Docente</th>
+    <th class="text-center" scope="col" style="width: 60%;">Horas Trabajadas por Actividades (HTA)</th>
+    <th scope="col" style="width: 5%;">Total de Horas Trabajadas (THP)</th>
+    <th scope="col" style="width: 5%;">Horas de Sobrecarga (HSP)</th>
+  </tr>
+{% endblock %}
+
+{% block rows %}
+  <style>
+    .form-control {
+      padding: 5px !important;
+      margin: 0 !important;
+    }
+  </style>
+
+  {% for empleado in empleados %}
+    <tr>
+      <td>{{ empleado.id_expediente }}</td>
+      <td>{{ empleado.nombre_completo }}</td>
+      <td>{{ empleado.categoria_docente }}</td>
+      <td>
+        <div class="form-group">
+          <div class="row">
+            {% for i in actividades %}
+              <div class="col">
+                <strong class="d-block text-center mb-1" style="font-size: 0.7rem;">{{ forloop.counter }}</strong>
+                <input type="text" class="form-control mb-0" name="actividades_{{ empleado.id }}_{{ i }}" value="0" min="0" pattern="\d*" />
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </td>
+      <td>
+        <input type="text" class="form-control mb-0" name="empleado_{{ empleado.id }}" value="0" min="0" pattern="\d*" readonly />
+      </td>
+      <td>
+        <span id="horas_sobrecarga_{{ empleado.id }}">0</span>
+      </td>
+    </tr>
+  {% endfor %}
+{% endblock %}

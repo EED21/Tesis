@@ -1,0 +1,43 @@
+{% extends 'base/list.html' %}
+{% load static %}
+
+{% block head_list %}
+  <script src="{% static 'js/employed.js' %}"></script>
+{% endblock %}
+
+{% block title_list %}
+  Sobrecarga de {{ area.nombre_area }} - {{ month }}/{{ year }}
+{% endblock %}
+
+{% block columns %}
+  <tr>
+    <th scope="col" style="width: 5%;">No</th>
+    <th scope="col" style="width: 20%;">Nombre y Apellidos</th>
+    <th scope="col" style="width: 10%;">Categoría Docente</th>
+    <th class="text-center" scope="col" style="width: 60%;">Horas Trabajadas por Actividades (HTA)</th>
+    <th scope="col" style="width: 5%;">Total de Horas Trabajadas (THP)</th>
+    <th scope="col" style="width: 5%;">Horas de Sobrecarga (HSP)</th>
+  </tr>
+{% endblock %}
+
+{% block rows %}
+  {% for empleado_sobrecarga in empleados_sobrecarga %}
+    <tr>
+      <td>{{ empleado_sobrecarga.empleado.id_expediente }}</td>
+      <td>{{ empleado_sobrecarga.empleado.nombre_completo }}</td>
+      <td>{{ empleado_sobrecarga.empleado.categoria_docente }}</td>
+      <td>
+        <div class="d-flex flex-wrap">
+          {% for actividad in empleado_sobrecarga.actividades %}
+            <div class="col text-center" style="width: 7%;">
+              <strong class="d-block mb-1" style="font-size: 0.7rem;">{{ forloop.counter }}</strong>
+              <span class="d-block" style="background-color: yellow;">{{ actividad }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </td>
+      <td>{{ empleado_sobrecarga.total_horas_trabajadas }}</td>
+      <td>{{ empleado_sobrecarga.horas_sobrecarga }}</td>
+    </tr>
+  {% endfor %}
+{% endblock %}
