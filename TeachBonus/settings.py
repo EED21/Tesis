@@ -9,7 +9,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 # Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
+# See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/  # ← CAMBIADO
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = "django-insecure-on!-yk!ku-bl($#k64l=o++c!2-dyexhei#u0-by3v_ree_j&)"
@@ -19,9 +19,7 @@ DEBUG = True
 
 ALLOWED_HOSTS = ["*"]
 
-
 # Application definition
-
 INSTALLED_APPS = [
     "jazzmin",
     "django.contrib.admin",
@@ -33,7 +31,6 @@ INSTALLED_APPS = [
     "config",
 ]
 
-
 MIDDLEWARE = [
     "config.middleware.AdminActionLogMiddleware",
     "django.middleware.security.SecurityMiddleware",
@@ -44,7 +41,6 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
-
 
 ROOT_URLCONF = "TeachBonus.urls"
 
@@ -59,7 +55,6 @@ JAZZMIN_SETTINGS = {
         {"name": "Home", "url": "admin:index", "permissions": ["auth.view_user"]},
     ],
     "changeform_format": "horizontal_tabs",
-    # override change forms on a per modeladmin basis
     "changeform_format_overrides": {
         "auth.user": "horizontal_tabs",
         "auth.group": "vertical_tabs",
@@ -67,7 +62,8 @@ JAZZMIN_SETTINGS = {
     "user_avatar": None,
 }
 
-LOGIN_URL = '/login/'
+LOGIN_URL = "/login/"
+
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -86,9 +82,8 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "TeachBonus.wsgi.application"
 
-
 # Database
-# https://docs.djangoproject.com/en/5.1/ref/settings/#databases
+# https://docs.djangoproject.com/en/5.2/ref/settings/#databases  # ← CAMBIADO
 
 DATABASES = {
     "default": {
@@ -97,9 +92,8 @@ DATABASES = {
     }
 }
 
-
 # Password validation
-# https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
+# https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators  # ← CAMBIADO
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -116,16 +110,14 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
 # Internationalization
-# https://docs.djangoproject.com/en/5.1/topics/i18n/
+# https://docs.djangoproject.com/en/5.2/topics/i18n/  # ← CAMBIADO
 
-LANGUAGE_CODE = "es"  # Cambia el idioma a español
-TIME_ZONE = "America/Havana"  # Ajusta la zona horaria según tu ubicación (opcional)
-
-USE_I18N = True  # Habilitar la internacionalización
-USE_L10N = True  # Habilitar la localización
-USE_TZ = True  # Utilizar zonas horarias
+LANGUAGE_CODE = "es"
+TIME_ZONE = "America/Havana"
+USE_I18N = True
+USE_L10N = True
+USE_TZ = True
 
 DATE_FORMAT = "d/m/Y"
 DATETIME_FORMAT = "d/m/Y H:i:s"
@@ -133,23 +125,17 @@ SHORT_DATE_FORMAT = "d/m/Y"
 SHORT_DATETIME_FORMAT = "d/m/Y H:i"
 
 # Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/5.1/howto/static-files/
+# https://docs.djangoproject.com/en/5.2/howto/static-files/  # ← CAMBIADO
 
-# URL para acceder a los archivos multimedia (subidos por los usuarios)
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
-
-# Define dónde se recopilan los archivos estáticos cuando se ejecuta collectstatic
 STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, "static"),
 ]
-# URL de los archivos estáticos (usado para referenciar en plantillas)
 STATIC_URL = "/static/"
 
-# Directorios adicionales donde buscar archivos estáticos
-
 # Default primary key field type
-# https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
+# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field  # ← CAMBIADO
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
